@@ -5,7 +5,7 @@ import { nav, site } from '../data/content';
 import Logo from './Logo';
 import './Nav.css';
 
-export default function Nav({ ready }) {
+export default function Nav({ ready, onNavigate }) {
   const root = useRef(null);
   const menuTl = useRef(null);
   const [open, setOpen] = useState(false);
@@ -56,7 +56,8 @@ export default function Nav({ ready }) {
   const go = (href) => (e) => {
     e.preventDefault();
     setOpen(false);
-    scrollTo(href);
+    if (onNavigate) onNavigate(href);
+    else scrollTo(href);
   };
 
   return (

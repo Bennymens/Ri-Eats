@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import { journal } from '../data/content';
+import { storiesHref, storyHref } from '../lib/router';
 import './Journal.css';
 
 export default function Journal() {
@@ -32,15 +33,15 @@ export default function Journal() {
             Stories <span className="serif">from the</span> table
           </h2>
         </div>
-        <a href="#" className="pill" onClick={(e) => e.preventDefault()}>
+        <a href={storiesHref()} className="pill">
           All stories <span className="arrow">→</span>
         </a>
       </div>
 
       <div className="journal__grid">
         {journal.map((post) => (
-          <article className="post" key={post.title}>
-            <a href="#" className="post__link" onClick={(e) => e.preventDefault()} data-cursor="Read">
+          <article className="post" key={post.slug}>
+            <a href={storyHref(post.slug)} className="post__link" data-cursor="Read">
               <div className="post__media">
                 <img src={post.image} alt="" loading="lazy" />
               </div>

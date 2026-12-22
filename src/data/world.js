@@ -5,6 +5,7 @@
 // examples. Replace them with Rima's real visits.
 //
 // id       → ISO 3166-1 numeric code (how the world map identifies countries)
+// slug     → the country's page address, e.g. #/places/ghana
 // center   → [longitude, latitude] where the country pin sits on the globe
 // coords   → [longitude, latitude] of each restaurant
 // currency → shown before every menu price
@@ -17,6 +18,7 @@ export const countries = [
   {
     id: '288',
     name: 'Ghana',
+    slug: 'ghana',
     labelSide: 'left',
     center: [-1.03, 7.95],
     currency: 'GH₵',
@@ -83,6 +85,7 @@ export const countries = [
   {
     id: '566',
     name: 'Nigeria',
+    slug: 'nigeria',
     center: [8.0, 9.4],
     currency: '₦',
     visited: '2025',
@@ -129,6 +132,7 @@ export const countries = [
   {
     id: '826',
     name: 'United Kingdom',
+    slug: 'united-kingdom',
     short: 'UK',
     labelSide: 'left',
     center: [-2.0, 53.0],
@@ -176,6 +180,7 @@ export const countries = [
   {
     id: '250',
     name: 'France',
+    slug: 'france',
     labelSide: 'left',
     center: [2.4, 46.6],
     currency: '€',
@@ -223,6 +228,7 @@ export const countries = [
   {
     id: '380',
     name: 'Italy',
+    slug: 'italy',
     center: [12.6, 42.8],
     currency: '€',
     visited: '2024',
@@ -268,6 +274,7 @@ export const countries = [
   {
     id: '784',
     name: 'United Arab Emirates',
+    slug: 'united-arab-emirates',
     short: 'UAE',
     center: [54.3, 24.1],
     currency: 'AED',
@@ -319,11 +326,16 @@ export const allRestaurants = countries.flatMap((c) =>
 
 export const findRestaurant = (id) => allRestaurants.find((r) => r.id === id);
 
+export const findCountry = (id) => countries.find((c) => c.id === id);
+
+/** Each city visited in a country, once. */
+export const citiesOf = (country) => [...new Set(country.restaurants.map((r) => r.city))];
+
 /** "GH₵ 145", "₦18,500", "£19", "AED 185" */
 export const formatPrice = (currency, value) =>
   `${currency}${currency.length > 1 ? ' ' : ''}${value.toLocaleString('en')}`;
 
-/** Ask the map section to open a country (used by the Places stamps). */
+/** Ask the map section to open a country (used by the plate and place pages). */
 export const openCountryOnMap = (id) => {
   window.dispatchEvent(new CustomEvent('ri:open-country', { detail: id }));
 };

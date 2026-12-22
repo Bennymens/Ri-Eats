@@ -39,20 +39,13 @@
 .hero__title-line--2 {
   margin-top: 0.02em;
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
   font-size: 0.36em;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-transform: none;
   color: var(--tomato);
-}
-
-.hero__sticker {
-  position: absolute !important;
-  z-index: 4;
-  top: 52%;
-  left: 12%;
 }
 
 /* Floating photos */
@@ -201,10 +194,6 @@
   }
   .hero__img--4 {
     display: none;
-  }
-  .hero__sticker {
-    top: 37%;
-    left: 8%;
   }
   .hero__bottom {
     grid-template-columns: 1fr;

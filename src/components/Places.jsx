@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap';
-import { countries, openCountryOnMap } from '../data/world';
+import { citiesOf, countries } from '../data/world';
+import { placeHref, placesHref } from '../lib/router';
 import './Places.css';
 
 /**
@@ -81,20 +82,23 @@ export default function Places() {
         <h2 className="places__title">
           {countries.length} countries, <span className="serif">one</span> appetite.
         </h2>
-        <p className="places__copy">Every stamp is a country I flew to for a table. Tap one to open it on the map.</p>
+        <p className="places__copy">Every stamp is a country I flew to for a table. Tap one to see where I ate.</p>
         <ul className="places__stamps">
           {countries.map((c, i) => (
             <li key={c.id}>
-              <button className={`stamp stamp--${(i % 4) + 1}`} onClick={() => openCountryOnMap(c.id)} data-cursor="Fly">
+              <a href={placeHref(c.slug)} className={`stamp stamp--${(i % 4) + 1}`} data-cursor="Visit">
                 <span className="stamp__top">Visited · {c.visited}</span>
                 <span className="stamp__name">{c.name}</span>
                 <span className="stamp__meta">
-                  {c.restaurants.length} restaurants · {[...new Set(c.restaurants.map((r) => r.city))].join(', ')}
+                  {c.restaurants.length} restaurants · {citiesOf(c).join(', ')}
                 </span>
-              </button>
+              </a>
             </li>
           ))}
         </ul>
+        <a href={placesHref()} className="pill pill--light">
+          All places <span className="arrow">→</span>
+        </a>
       </div>
 
       <div className="places__cabin" aria-hidden="true">
