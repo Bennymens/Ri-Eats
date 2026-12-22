@@ -92,7 +92,6 @@ export default function Newsletter() {
       ))}
 
       <div className="nl__inner">
-        <span className="eyebrow">The boarding pass</span>
         <h2 className="nl__title">
           Where to eat, <span className="serif">before you</span> land.
         </h2>

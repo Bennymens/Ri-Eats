@@ -28,7 +28,6 @@ export default function Journal() {
     <section className="journal" id="journal" ref={root}>
       <div className="journal__head">
         <div>
-          <span className="eyebrow">Journal</span>
           <h2 className="section-title">
             Stories <span className="serif">from the</span> table
           </h2>

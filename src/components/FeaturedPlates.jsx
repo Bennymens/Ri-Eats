@@ -93,7 +93,6 @@ export default function FeaturedPlates() {
     <section className="featured" id="plates" ref={root}>
       <div className="featured__track" ref={track}>
         <div className="featured__intro">
-          <span className="eyebrow">Recent plates</span>
           <h2 className="featured__intro-title section-title">
             <span className="line">
               <span>Fresh</span>

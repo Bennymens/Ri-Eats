@@ -109,7 +109,6 @@ export default function WorldMap() {
     <section className="map" id="map" ref={root}>
       <div className="map__head">
         <div>
-          <span className="eyebrow">The map</span>
           <h2 className="map__title section-title">
             <span className="line">
               <span>Where I’ve</span>

@@ -81,8 +81,6 @@ export default function Hero({ ready }) {
         ))}
       </div>
 
-      <p className="hero__eyebrow eyebrow hero__reveal">Restaurants · Plates · Places</p>
-
       <h1 className="hero__title">
         <span className="visually-hidden">
           {site.fullName} eats the world. {site.title}

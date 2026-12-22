@@ -66,7 +66,6 @@ export default function CravingIndex() {
   return (
     <section className="index" id="cravings" ref={root}>
       <div className="index__head">
-        <span className="eyebrow">By craving</span>
         <h2 className="section-title">
           What are we <span className="serif">craving?</span>
         </h2>

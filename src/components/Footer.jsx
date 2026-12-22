@@ -104,7 +104,6 @@ export default function Footer() {
         <span>
           © {YEAR} {site.title}
         </span>
-        <span>Made with pasta & GSAP</span>
         <button onClick={() => scrollTo(0)} className="footer__top-btn">
           Back to top ↑
         </button>

@@ -43,7 +43,6 @@ export default function Intro() {
   return (
     <section className="intro" id="intro" ref={root}>
       <div className="intro__meta">
-        <span className="eyebrow">The kitchen manifesto</span>
         <span className="serif intro__aside">(est. 2019, one hob, no regrets)</span>
       </div>
       <p className="intro__text">

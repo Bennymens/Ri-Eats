@@ -80,7 +80,6 @@ export default function About() {
         </div>
 
         <div className="about__body">
-          <span className="eyebrow">About</span>
           <h2 className="about__heading">{about.heading}</h2>
           {about.body.map((p) => (
             <p key={p.slice(0, 20)}>{p}</p>
