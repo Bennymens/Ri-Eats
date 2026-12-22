@@ -1,0 +1,131 @@
+.nl {
+  position: relative;
+  padding: clamp(6rem, 14vw, 12rem) var(--pad);
+  background: var(--tomato);
+  color: var(--cream);
+  overflow: hidden;
+  text-align: center;
+}
+
+.nl__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+.nl__title {
+  font-size: clamp(2.8rem, 8vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.nl__title .serif {
+  text-transform: none;
+  color: var(--butter);
+}
+.nl__copy {
+  max-width: 28rem;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.nl__form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(100%, 34rem);
+  padding: 0.45rem;
+  border-radius: 999px;
+  background: var(--cream);
+}
+.nl__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+.nl__form input:focus {
+  outline: none;
+}
+.nl__form:focus-within {
+  box-shadow: 0 0 0 3px var(--butter);
+}
+.nl__form input::placeholder {
+  color: rgb(28 21 18 / 0.45);
+}
+.nl__btn {
+  padding: 1rem 1.6rem;
+}
+
+.nl__thanks {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.nl__float {
+  position: absolute;
+  z-index: 1;
+  width: clamp(7rem, 14vw, 13rem);
+  aspect-ratio: 1;
+}
+.nl__float > div {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--cream);
+  box-shadow: 0 30px 50px -25px rgb(28 21 18 / 0.6);
+}
+.nl__float img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nl__float--1 {
+  top: 8%;
+  left: 4%;
+}
+.nl__float--2 {
+  top: 14%;
+  right: 5%;
+}
+.nl__float--2 > div {
+  border-radius: 32px;
+}
+.nl__float--3 {
+  bottom: 6%;
+  left: 14%;
+}
+
+@media (max-width: 760px) {
+  .nl__float--1,
+  .nl__float--3 {
+    display: none;
+  }
+  .nl__float--2 {
+    top: 2%;
+    right: -2rem;
+    opacity: 0.9;
+  }
+  .nl__form {
+    flex-direction: column;
+    border-radius: 28px;
+  }
+  .nl__form input {
+    width: 100%;
+    text-align: center;
+  }
+  .nl__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,208 @@
+:root {
+  --cream: #fdf3e6;
+  --paper: #fffaf4;
+  --ink: #2b170d;
+  --ink-soft: #5a4436;
+  --brown: #5e321c;
+  --tomato: #ff5a36;
+  --butter: #ffc93c;
+  --mint: #9ed9b5;
+  --lilac: #c8b6ff;
+  --pink: #ffb4c8;
+  --olive: #2f4b26;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --radius: clamp(1.25rem, 2.4vw, 2.25rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--tomato);
+  color: var(--cream);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tomato);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Shared bits ---------- */
+
+/* The R / fork / plane logo, tinted with currentColor via a mask. */
+.logo-mark {
+  display: inline-block;
+  height: 1em;
+  aspect-ratio: 683 / 564;
+  background: currentColor;
+  -webkit-mask: url('/brand/logo.png') center / contain no-repeat;
+  mask: url('/brand/logo.png') center / contain no-repeat;
+  flex-shrink: 0;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.section-title {
+  font-size: clamp(2.75rem, 8vw, 7.5rem);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85em 1.5em;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  background: var(--ink);
+  color: var(--cream);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s var(--ease-out);
+  white-space: nowrap;
+}
+.pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tomato);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease-out);
+  z-index: -1;
+}
+.pill:hover::before,
+.pill:focus-visible::before {
+  transform: translateY(0);
+}
+.pill--light {
+  background: var(--cream);
+  color: var(--ink);
+}
+.pill--light::before {
+  background: var(--butter);
+}
+.pill--outline {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.pill--outline:hover {
+  color: var(--cream);
+}
+
+.pill .arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out);
+}
+.pill:hover .arrow {
+  transform: translateX(4px) rotate(-45deg);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

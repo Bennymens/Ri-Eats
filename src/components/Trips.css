@@ -1,0 +1,128 @@
+.events {
+  padding: clamp(5rem, 11vw, 10rem) var(--pad);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.events__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.events__title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.events__title .line > span {
+  display: block;
+}
+.events__title .serif {
+  text-transform: none;
+  color: var(--butter);
+}
+.events__intro {
+  max-width: 24rem;
+  color: rgb(255 243 226 / 0.7);
+}
+
+.events__list {
+  list-style: none;
+}
+.events__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(9rem, 1.2fr) 1.5fr 2fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0;
+  transition: background-color 0.4s;
+}
+.events__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgb(255 243 226 / 0.3);
+  transform-origin: left;
+}
+.events__row:last-child {
+  border-bottom: 1px solid rgb(255 243 226 / 0.3);
+}
+
+.events__date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.events__date em {
+  font-size: 0.6em;
+  color: var(--butter);
+}
+.events__city {
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.events__venue {
+  color: rgb(255 243 226 / 0.7);
+}
+.events__action {
+  justify-self: end;
+}
+
+.events__pill--hot {
+  background: var(--tomato);
+}
+.events__pill--hot::before {
+  background: var(--butter);
+}
+.events__pill--hot:hover {
+  color: var(--ink);
+}
+.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.is-disabled::before {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .events__row {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+  }
+  .events__city {
+    grid-column: 1;
+  }
+  .events__venue {
+    grid-column: 1;
+  }
+  .events__action {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+.events__city {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.events__plane {
+  display: inline-block;
+  font-size: 0.7em;
+  color: var(--butter);
+}
+.events__pill--hot.pill::before {
+  display: none;
+}

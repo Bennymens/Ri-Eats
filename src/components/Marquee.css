@@ -1,0 +1,66 @@
+.marquee {
+  position: relative;
+  z-index: 5;
+  height: clamp(12rem, 24vw, 20rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.marquee__row {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  overflow: hidden;
+  padding-block: clamp(0.6rem, 1.2vw, 1rem);
+  box-shadow: 0 20px 40px -25px rgb(28 21 18 / 0.5);
+}
+.marquee__row--a {
+  background: var(--butter);
+  color: var(--ink);
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+.marquee__row--b {
+  background: var(--ink);
+  color: var(--cream);
+  transform: rotate(3deg);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+  font-size: clamp(1.8rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee__row--b .marquee__item {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.marquee__star {
+  width: 0.7em;
+  height: 0.7em;
+  fill: var(--tomato);
+  flex-shrink: 0;
+}

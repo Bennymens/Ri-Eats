@@ -1,0 +1,258 @@
+.places {
+  --cabin: #ece3d6;
+  --bezel: #f8f3ec;
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #9fb0c2;
+  color: var(--cream);
+}
+
+.places__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+.places__tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(43 23 13 / 0.15), rgb(43 23 13 / 0.6));
+}
+
+/* Content revealed once you're "outside" */
+.places__content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 6rem var(--pad) 3rem;
+  text-align: center;
+}
+.places__content .eyebrow {
+  color: var(--butter);
+}
+.places__title {
+  font-size: clamp(2.6rem, 7.5vw, 7rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 10px 40px rgb(0 0 0 / 0.25);
+}
+.places__title .serif {
+  text-transform: none;
+  color: var(--butter);
+}
+.places__copy {
+  max-width: 30rem;
+  font-weight: 500;
+}
+
+.places__stamps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.5vw, 1.1rem);
+  margin-top: 1rem;
+  max-width: 64rem;
+}
+.stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 11rem;
+  padding: 0.85rem 1.1rem;
+  border: 2px dashed currentColor;
+  border-radius: 14px;
+  background: rgb(255 243 226 / 0.92);
+  color: var(--brown);
+  text-align: left;
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.5);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s;
+}
+.stamp--1 {
+  rotate: -3deg;
+}
+.stamp--2 {
+  rotate: 2deg;
+  color: #b3401f;
+}
+.stamp--3 {
+  rotate: -1deg;
+  color: var(--olive);
+}
+.stamp--4 {
+  rotate: 3deg;
+  color: #6a4bb0;
+}
+.stamp:hover,
+.stamp:focus-visible {
+  transform: translateY(-6px) scale(1.04);
+  background: var(--butter);
+}
+.stamp__top {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.stamp__name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.stamp__meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Cabin wall with the window cut out of it */
+.places__cabin {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.places__window {
+  position: relative;
+  width: clamp(13rem, 24vw, 21rem);
+  aspect-ratio: 0.7;
+  border-radius: 46% / 34%;
+  overflow: hidden;
+  /* The giant spread shadow *is* the wall: everything outside the window. */
+  box-shadow:
+    inset 0 0 0 10px var(--bezel),
+    inset 0 0 0 12px #d6cbbb,
+    inset 0 12px 30px 10px rgb(60 40 20 / 0.35),
+    0 0 0 16px var(--bezel),
+    0 0 0 18px #ddd2c3,
+    0 30px 60px 18px rgb(60 40 20 / 0.28),
+    0 0 0 300vmax var(--cabin);
+  will-change: transform;
+}
+.places__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 22px, rgb(0 0 0 / 0.035) 22px 24px),
+    linear-gradient(180deg, #f6f0e7, #e7ddcf);
+  box-shadow: inset 0 -6px 0 #d9cdbd;
+}
+.places__shade-handle {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 34%;
+  height: 10px;
+  translate: -50% 0;
+  border-radius: 10px;
+  background: #cfc2b0;
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.15);
+}
+
+.places__wall-copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--pad);
+  top: 50%;
+  translate: 0 -50%;
+  max-width: 18rem;
+  color: var(--brown);
+}
+.places__wall-copy p {
+  margin: 0.75rem 0 1.25rem;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.places__seat,
+.places__scroll {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.places__scroll {
+  opacity: 0.7;
+}
+
+.places__sign {
+  position: absolute;
+  z-index: 1;
+  right: var(--pad);
+  top: 7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: #2b2b2b;
+  color: #ffd28a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 2px #444;
+}
+
+/* Reduced motion: skip the cabin, just show the destination. */
+.places.is-static .places__cabin {
+  display: none;
+}
+.places.is-static {
+  height: auto;
+  min-height: 100svh;
+}
+.places.is-static .places__content {
+  position: relative;
+  min-height: 100svh;
+}
+
+@media (max-width: 700px) {
+  .places {
+    height: 100svh;
+  }
+  .places__wall-copy {
+    left: 50%;
+    top: 7rem;
+    translate: -50% 0;
+    width: calc(100% - 2 * var(--pad));
+    text-align: center;
+  }
+  .places__window {
+    width: 52vw;
+    margin-top: 6rem;
+  }
+  .places__sign {
+    display: none;
+  }
+  .places__content {
+    justify-content: flex-start;
+    padding-top: 6.5rem;
+  }
+  .stamp {
+    min-width: 0;
+    padding: 0.6rem 0.8rem;
+  }
+  .stamp__name {
+    font-size: 1rem;
+  }
+  .stamp__meta {
+    display: none;
+  }
+}
