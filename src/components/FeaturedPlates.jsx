@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import { featuredPlates } from '../data/content';
-import { allRestaurants, formatPrice, openCountryOnMap } from '../data/world';
+import { allRestaurants, formatPrice } from '../data/world';
+import { plateHref, platesHref } from '../lib/router';
 import './FeaturedPlates.css';
 
 /** Pinned section: vertical scroll drives a horizontal track of restaurant plates. */
@@ -107,19 +108,18 @@ export default function FeaturedPlates() {
             </span>
           </h2>
           <p>Five plates I still think about. Scroll on, then go book a table.</p>
+          <a href={platesHref()} className="pill pill--light featured__all">
+            All plates <span className="arrow">→</span>
+          </a>
         </div>
 
         {featuredPlates.map((p, i) => (
           <article className="recipe-card" style={{ '--card-bg': p.color }} key={p.id}>
             <a
-              href="#map"
+              href={plateHref(p.slug)}
               className="recipe-card__link"
-              data-cursor="Map it"
-              aria-label={`${p.title} at ${p.name}, ${p.city}. Show on the map.`}
-              onClick={(e) => {
-                e.preventDefault();
-                openCountryOnMap(p.countryId);
-              }}
+              data-cursor="View"
+              aria-label={`${p.title} at ${p.name}, ${p.city}`}
             />
             <div className="recipe-card__top">
               <span className="recipe-card__num">{String(i + 1).padStart(2, '0')}</span>

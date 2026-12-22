@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { gsap, SplitText, useGSAP, prefersReducedMotion, isFinePointer } from '../lib/gsap';
 import { useScrollTo } from '../lib/SmoothScroll';
 import { heroImages, site } from '../data/content';
-import Sticker from './Sticker';
 import './Hero.css';
 
 export default function Hero({ ready }) {
@@ -31,7 +30,6 @@ export default function Hero({ ready }) {
           },
           0.35,
         )
-        .from('.hero__sticker', { scale: 0, rotate: -180, duration: 1.4, ease: 'back.out(1.6)' }, 0.7)
         .from('.hero__reveal', { y: 40, autoAlpha: 0, duration: 1.1, stagger: 0.08 }, 0.6);
 
       // 2. Scroll-out parallax
@@ -43,7 +41,6 @@ export default function Hero({ ready }) {
         const depth = Number(el.dataset.depth);
         scrollTl.to(el, { y: -260 * depth, rotate: depth * 8, ease: 'none' }, 0);
       });
-      scrollTl.to('.hero__sticker', { y: -200, rotate: 120, ease: 'none' }, 0);
 
       // 3. Pointer parallax on inner wrappers (so it never fights the scroll tween)
       if (!isFinePointer()) return;
@@ -83,17 +80,15 @@ export default function Hero({ ready }) {
 
       <h1 className="hero__title">
         <span className="visually-hidden">
-          {site.fullName} eats the world. {site.title}
+          {site.title}
         </span>
         <span className="hero__title-line" aria-hidden="true">
-          {site.fullName}
+          {site.brand}
         </span>
         <span className="hero__title-line hero__title-line--2" aria-hidden="true">
-          eats the world.
+          loves to explore.
         </span>
       </h1>
-
-      <Sticker className="hero__sticker" text="Window seat, always" />
 
       <div className="hero__bottom">
         <p className="hero__tagline hero__reveal">

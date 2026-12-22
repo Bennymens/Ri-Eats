@@ -3,12 +3,11 @@ import { gsap, SplitText, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import { useScrollTo } from '../lib/SmoothScroll';
 import { nav, site } from '../data/content';
 import Logo from './Logo';
-import Sticker from './Sticker';
 import './Footer.css';
 
 const YEAR = new Date().getFullYear();
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   const root = useRef(null);
   const scrollTo = useScrollTo();
 
@@ -30,13 +29,6 @@ export default function Footer() {
         rotate: 4,
         ease: 'none',
         scrollTrigger: { trigger: '.footer__stage', start: 'top bottom', end: 'bottom bottom', scrub: 1 },
-      });
-      gsap.from('.footer__sticker', {
-        scale: 0,
-        rotate: -120,
-        ease: 'back.out(1.8)',
-        duration: 1,
-        scrollTrigger: { trigger: '.footer__stage', start: 'center bottom' },
       });
 
       gsap.from('.footer__col', {
@@ -67,7 +59,16 @@ export default function Footer() {
           <ul>
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={n.href}>{n.label}</a>
+                <a
+                  href={n.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onNavigate) onNavigate(n.href);
+                    else scrollTo(n.href);
+                  }}
+                >
+                  {n.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -111,13 +112,12 @@ export default function Footer() {
 
       <div className="footer__stage">
         <p className="footer__giant" aria-hidden="true">
-          <span className="footer__giant-line">Eat with</span>
-          <span className="footer__giant-line footer__giant-line--accent">Ri.</span>
+          <span className="footer__giant-line">Ri loves</span>
+          <span className="footer__giant-line footer__giant-line--accent">to explore.</span>
         </p>
         <div className="footer__rima">
           <img src={site.cutout} alt={`${site.fullName} enjoying a plate of spaghetti`} loading="lazy" />
         </div>
-        <Sticker className="footer__sticker" text="Bon appétit • Eat with Ri" color="var(--butter)" />
       </div>
     </footer>
   );

@@ -93,7 +93,7 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  font-size: 13vw;
+  font-size: 10vw;
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.065em;
@@ -120,13 +120,6 @@
   width: 100%;
   filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.45));
 }
-.footer__sticker {
-  position: absolute !important;
-  z-index: 3;
-  bottom: 6%;
-  left: 24%;
-  width: clamp(5.5rem, 9vw, 8.5rem);
-}
 
 @media (max-width: 860px) {
   .footer__top {
@@ -139,16 +132,14 @@
     min-height: 26rem;
     align-items: flex-start;
   }
-  .footer__giant {
-    font-size: 17vw;
-  }
   .footer__rima {
     width: min(78vw, 24rem);
     right: -4vw;
   }
-  .footer__sticker {
-    bottom: auto;
-    top: 0;
-    left: 0;
+}
+
+@media (max-width: 560px) {
+  .footer__giant {
+    font-size: 12vw;
   }
 }

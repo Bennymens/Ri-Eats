@@ -91,7 +91,7 @@ export default function WorldMap() {
     globe.current.zoomOut();
   });
 
-  // Other sections (the Places stamps) can ask us to open a country.
+  // Other pages (plates and places) can ask us to open a country.
   useEffect(() => {
     const onOpen = (e) => {
       const c = countries.find((x) => x.id === e.detail);

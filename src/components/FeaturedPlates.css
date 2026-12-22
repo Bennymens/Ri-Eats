@@ -42,6 +42,10 @@
   color: rgb(255 243 226 / 0.7);
 }
 
+.featured__all {
+  align-self: flex-start;
+}
+
 /* Card */
 .recipe-card {
   position: relative;
@@ -72,8 +76,8 @@
 }
 .recipe-card__num {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
   font-size: 1.6rem;
   line-height: 1;
 }

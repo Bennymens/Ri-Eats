@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger, prefersReducedMotion } from './gsap';
 
@@ -46,7 +46,7 @@ export function SmoothScroll({ children, paused }) {
 /** Scroll to a selector or element, smoothly when Lenis is active. */
 export function useScrollTo() {
   const lenis = useContext(LenisContext);
-  return (target) => {
+  return useCallback((target) => {
     if (lenis) {
       lenis.scrollTo(target, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
     } else {
@@ -54,5 +54,21 @@ export function useScrollTo() {
       if (el?.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' });
       else window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
+  }, [lenis]);
+}
+
+/**
+ * Jump to the top with no animation, for page changes. Going through Lenis
+ * cancels any glide in progress, which would otherwise carry on into the new
+ * page and drop the visitor at its footer.
+ */
+export function useJumpToTop() {
+  const lenis = useContext(LenisContext);
+  return useCallback(() => {
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(0, { immediate: true, force: true });
+    }
+    window.scrollTo(0, 0);
+  }, [lenis]);
 }
